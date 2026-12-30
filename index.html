@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus UPL · Groupe 12 — Motion Design 3D & Labo NOC</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E3A8A'/%3E%3Ctext x='32' y='40' font-family='monospace' font-weight='800' font-size='22' text-anchor='middle' fill='%23FFFFFF'%3EG12%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --primary-dark: #1E3A8A;
+      --primary: #2563EB;
+      --primary-wash: #EFF6FF;
+      --emerald: #10B981;
+      --emerald-dark: #047857;
+      --emerald-wash: #ECFDF5;
+      --coral: #EF4444;
+      --coral-dark: #B91C1C;
+      --coral-wash: #FEF2F2;
+      --ink: #0F172A;
+      --muted: #475569;
+      --sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; width: 100%; background: var(--surface); color: var(--ink); font-family: var(--sans); overflow: hidden; -webkit-font-smoothing: antialiased; }
+    body { display: flex; flex-direction: column; }
+    button { font-family: inherit; }
+
+    /* Mode export propre (sans barres UI) */
+    body.record-mode .topbar,
+    body.record-mode .controls,
+    body.record-mode .audio-banner { display: none !important; }
+    body.record-mode .stage-wrap { padding: 0 !important; flex: 1 !important; height: 100vh !important; }
+    body.record-mode #filmCanvas { width: 100vw !important; height: 100vh !important; border-radius: 0 !important; border: none !important; box-shadow: none !important; }
+
+    /* Mode plein écran sur la vue film */
+    .film-view:fullscreen { background: #0F172A; }
+    .film-view:fullscreen .stage-wrap { padding: 0; }
+    .film-view:fullscreen #filmCanvas { border-radius: 0; border: none; box-shadow: none; }
+    .film-view:fullscreen .controls { background: rgba(15,23,42,0.92); border-top-color: rgba(255,255,255,0.12); }
+    .film-view:fullscreen .readout, .film-view:fullscreen .kbd-hint { color: #CBD5E1; }
+
+    .topbar {
+      height: 52px; flex-shrink: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 0 18px; background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 32px; height: 32px; flex-shrink: 0; border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; display: grid; place-items: center; font: 800 11px var(--mono);
+    }
+    .brand-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+    .tabs { display: flex; gap: 4px; background: var(--surface); padding: 3px; border-radius: 10px; border: 1px solid var(--border); }
+    .tab {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 7px; cursor: pointer;
+      transition: background .16s, color .16s;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active { background: var(--bg); color: var(--primary-dark); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+
+    .topbar-right { justify-self: end; display: flex; gap: 6px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 9px; cursor: pointer;
+      transition: all .16s ease; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn.active { background: var(--primary-wash); border-color: var(--primary); color: var(--primary-dark); }
+    .btn.danger { background: var(--coral-wash); border-color: rgba(239,68,68,0.3); color: var(--coral-dark); }
+
+    .audio-banner {
+      flex-shrink: 0; font: 600 10.5px var(--mono); color: var(--primary-dark); background: var(--primary-wash);
+      border-bottom: 1px solid var(--border); padding: 3px 16px; text-align: center;
+    }
+    .audio-banner.studio { background: var(--emerald-wash); color: var(--emerald-dark); }
+
+    /* ---------- Vue Film ---------- */
+    .film-view { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .stage-wrap {
+      flex: 1; min-height: 0; min-width: 0; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px 16px; overflow: hidden;
+    }
+    #filmCanvas {
+      display: block; flex-shrink: 0;
+      width: auto; height: auto; max-width: 100%; max-height: 100%;
+      background: var(--bg); border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+
+    .controls {
+      flex-shrink: 0; position: relative; z-index: 10;
+      background: var(--bg); border-top: 1px solid var(--border); padding: 7px 16px 8px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .controls-row { display: flex; align-items: center; gap: 8px; }
+    #scrub { flex: 1; min-width: 80px; accent-color: var(--primary); cursor: pointer; }
+    .readout { font: 700 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
+    .scene-readout { font: 700 11px var(--mono); color: var(--primary-dark); background: var(--primary-wash); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .scene-chips { display: flex; gap: 5px; flex-wrap: nowrap; align-items: center; overflow-x: auto; }
+    .scene-chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font: 700 10.5px var(--mono); padding: 3px 8px; border-radius: 7px; cursor: pointer; flex-shrink: 0;
+    }
+    .scene-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .kbd-hint { margin-left: auto; font: 600 10.5px var(--mono); color: #64748B; white-space: nowrap; }
+
+    /* ---------- Vue Labo Pratique Interactif 3D ---------- */
+    .lab-view {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; padding: 12px 16px; overflow: hidden;
+    }
+    .lab-stage-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+    }
+    .lab-toolbar {
+      flex-shrink: 0; padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    #labCanvas { width: 100%; flex: 1; min-height: 180px; display: block; background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%); cursor: grab; }
+    #labCanvas:active { cursor: grabbing; }
+    .lab-actions {
+      flex-shrink: 0; padding: 9px 12px; border-top: 1px solid var(--border); display: flex; gap: 6px; flex-wrap: wrap; background: var(--surface);
+    }
+
+    .lab-side { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; }
+    .panel {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow);
+    }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .panel-title { font: 800 12px var(--mono); color: var(--primary-dark); letter-spacing: 0.02em; }
+    .lab-pill { font: 700 11px var(--mono); padding: 3px 9px; border-radius: 999px; }
+    .lab-pill.up { background: var(--emerald-wash); color: var(--emerald-dark); }
+    .lab-pill.down { background: var(--coral-wash); color: var(--coral-dark); }
+
+    .zbx-grid { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+    .zbx-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; padding: 5px 9px; border-radius: 9px; background: var(--surface); }
+    .zbx-host { font: 700 12px var(--mono); }
+    .zbx-badge { font: 700 10.5px var(--mono); padding: 2px 7px; border-radius: 999px; }
+    .zbx-badge.up { background: var(--emerald-wash); color: var(--emerald-dark); }
+    .zbx-badge.down { background: var(--coral-wash); color: var(--coral-dark); }
+    .zbx-alert { padding: 8px 10px; border-radius: 11px; background: var(--coral-wash); border: 1px solid rgba(239,68,68,0.28); margin-top: 5px; }
+    .zbx-alert-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--coral-dark); }
+    .zbx-alert-key { font: 600 11px var(--mono); color: var(--muted); margin-top: 3px; }
+    .zbx-clean { font: 600 12px var(--mono); color: var(--emerald-dark); background: var(--emerald-wash); padding: 8px 10px; border-radius: 11px; }
+
+    .tg-card { padding: 12px; border-radius: 14px; border: 1.5px solid var(--border); }
+    .tg-card.up { background: var(--emerald-wash); border-color: rgba(16,185,129,0.3); }
+    .tg-card.down { background: var(--coral-wash); border-color: rgba(239,68,68,0.32); }
+    .tg-tag { font: 800 10.5px var(--mono); color: var(--muted); margin-bottom: 4px; }
+    .tg-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .tg-body { font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-bottom: 6px; }
+    .tg-meta { font: 700 11px var(--mono); color: var(--primary-dark); }
+
+    .lab-log { display: flex; gap: 8px; font-size: 11.5px; padding: 4px 0; border-bottom: 1px solid #F1F5F9; }
+    .lab-log .ts { font-family: var(--mono); color: #64748B; white-space: nowrap; }
+    .lab-log.down { color: var(--coral-dark); }
+    .lab-log.ok { color: var(--emerald-dark); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">G12</div>
+      <div>
+        <div class="brand-title">Smart Campus UPL · NOC Zabbix 7.0</div>
+        <div class="brand-sub">UTT LOKO · DJAKO GADJRO &amp; TARNAGDA MARIAM</div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button id="tabFilm" class="tab active" role="tab">Film Motion 3D (2 min 30)</button>
+      <button id="tabLab" class="tab" role="tab">Labo Pratique Interactif 3D</button>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btnFullscreen" class="btn" title="Plein écran (F)">Plein écran</button>
+      <button id="btnExport" class="btn">Exporter vidéo</button>
+    </div>
+  </header>
+
+  <div id="audioBanner" class="audio-banner">Chargement du studio audio…</div>
+
+  <!-- ONGLET 1 : FILM MOTION 3D -->
+  <main id="viewFilm" class="film-view">
+    <div class="stage-wrap">
+      <canvas id="filmCanvas" width="1920" height="1080"></canvas>
+    </div>
+
+    <section class="controls">
+      <div class="controls-row">
+        <button id="btnPlay" class="btn primary">Lecture</button>
+        <button id="btnRestart" class="btn">Début</button>
+        <span id="sceneReadout" class="scene-readout">S01 · LE DÉFI</span>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position temporelle" />
+        <span id="timeReadout" class="readout">00:00 / 02:30</span>
+        <button id="btnSubs" class="btn active">Sous-titres</button>
+        <button id="btnMute" class="btn">Son actif</button>
+      </div>
+      <div class="scene-chips">
+        <div id="sceneChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        <span class="kbd-hint">Espace : lecture · ←/→ : ±5 s · S : sous-titres</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ONGLET 2 : LABO PRATIQUE INTERACTIF 3D -->
+  <main id="viewLab" class="lab-view" hidden>
+    <section class="lab-stage-card">
+      <div class="lab-toolbar">
+        <span class="panel-title">TOPOLOGIE 3D INTERACTIVE (clic direct ou boutons)</span>
+        <span style="flex:1"></span>
+        <button id="btnLabSim" class="btn active">Simulation autonome</button>
+        <button id="btnLabLive" class="btn">Réel Zabbix :8088 + GNS3 :3080</button>
+        <button id="btnLabReset" class="btn">Tout rétablir</button>
+      </div>
+      <canvas id="labCanvas"></canvas>
+      <div class="lab-actions">
+        <button class="btn danger" data-lab-toggle="LNK-CORE-A-SW">Couper / Rétablir câble CORE-A</button>
+        <button class="btn" data-lab-toggle="CORE-A">Arrêter / Rallumer CORE-A</button>
+        <button class="btn" data-lab-toggle="CORE-B">Arrêter / Rallumer CORE-B</button>
+        <button class="btn" data-lab-toggle="SW-VLAN150">Arrêter / Rallumer SW-VLAN150</button>
+        <button class="btn" data-lab-toggle="LNK-SW-ZABBIX">Pont NOC-Zabbix-G12</button>
+      </div>
+    </section>
+
+    <aside class="lab-side">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">CONSOLE ZABBIX 7.0 LTS</span>
+          <span id="labStatusPill" class="lab-pill up">TOUT EST UP</span>
+        </div>
+        <div id="labZabbixBody"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">BOT TELEGRAM NOC (DIAGNOSTIC 2 s)</span>
+        </div>
+        <div id="labTelegramBody"></div>
+      </div>
+
+      <div class="panel" style="flex:1;min-height:140px;">
+        <div class="panel-head">
+          <span class="panel-title">JOURNAL ÉVÉNEMENTS</span>
+        </div>
+        <div id="labEventsBody"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

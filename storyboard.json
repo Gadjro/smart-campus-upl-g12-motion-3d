@@ -1,0 +1,190 @@
+{
+  "project": "Smart Campus UPL — Groupe 12 : Supervision NOC Zabbix 7.0 LTS, GNS3 & Bot Telegram",
+  "authors": ["DJAKO GADJRO MARC ANDRE", "TARNAGDA MARIAM"],
+  "institution": "UTT LOKO · Licence 3 Réseaux & Télécommunications",
+  "targetDuration": 150,
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "palette": {
+    "bg": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "border": "#E2E8F0",
+    "primaryDark": "#1E3A8A",
+    "primary": "#2563EB",
+    "emerald": "#10B981",
+    "coral": "#EF4444",
+    "ink": "#0F172A",
+    "muted": "#475569"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "code": "S01",
+      "file": "01-blind-campus.js",
+      "kicker": "LE DÉFI · SMART CAMPUS",
+      "title": "Un campus connecté, sans visibilité",
+      "subtitle": "Étudiants, professeurs et vingt-deux serveurs critiques exposés aux pannes invisibles.",
+      "minDur": 10,
+      "start": 0,
+      "end": 10,
+      "transitionIn": "none",
+      "beats": [
+        { "t0": 0.4, "t1": 5.3, "voice": "Imaginez un campus universitaire où vingt-deux serveurs critiques et quinze VLANs fonctionnent chaque jour sans relâche.", "action": "campus-nodes-alive" },
+        { "t0": 5.55, "t1": 9.4, "voice": "Si un câble tombe sans surveillance, tout s'éteint brutalement sans que personne sache où chercher.", "action": "campus-blackout" }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "S02",
+      "file": "02-sla-objective.js",
+      "kicker": "OBJECTIF CRITIQUE",
+      "title": "Viser 99,9 % de disponibilité",
+      "subtitle": "Détecter chaque incident en moins de cinq secondes, avant même les utilisateurs.",
+      "minDur": 12,
+      "start": 10,
+      "end": 22,
+      "transitionIn": "iris",
+      "beats": [
+        { "t0": 10.6, "t1": 15.9, "voice": "Notre objectif contractuel est limpide : garantir quatre-vingt-dix-neuf virgule neuf pour cent de disponibilité permanente.", "action": "sla-counter-rise" },
+        { "t0": 16.15, "t1": 21.4, "voice": "Chaque panne doit être détectée en moins de cinq secondes, bien avant les premiers appels des étudiants.", "action": "latency-threshold-ring" }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "S03",
+      "file": "03-campus-architecture.js",
+      "kicker": "ARCHITECTURE UPL",
+      "title": "Tout converge vers le VLAN 150",
+      "subtitle": "Quinze VLANs, neuf groupes techniques et vingt-deux serveurs supervisés sur 10.10.68.0/24.",
+      "minDur": 16,
+      "start": 22,
+      "end": 38,
+      "transitionIn": "wipe",
+      "beats": [
+        { "t0": 22.6, "t1": 27.6, "voice": "Le Smart Campus UPL relie quinze VLANs et neuf groupes d'hôtes dans une même topologie hiérarchisée.", "action": "orbit-campus-vlans" },
+        { "t0": 27.85, "t1": 32.7, "voice": "Le Groupe douze rassemble toute la télémétrie au cœur du VLAN de management cent cinquante.", "action": "focus-vlan150-core" },
+        { "t0": 32.95, "t1": 37.4, "voice": "Un sous-réseau isolé en dix, dix, soixante-huit, zéro barre vingt-quatre, dédié au NOC.", "action": "show-subnet-badge" }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "S04",
+      "file": "04-docker-noc-stack.js",
+      "kicker": "CONSTRUCTION DU NOC",
+      "title": "Stack Docker Zabbix 7.0 LTS",
+      "subtitle": "Quatre conteneurs coordonnés et provisionnement automatisé par API JSON-RPC.",
+      "minDur": 16,
+      "start": 38,
+      "end": 54,
+      "transitionIn": "curtain",
+      "beats": [
+        { "t0": 38.6, "t1": 43.4, "voice": "Le cerveau du NOC repose sur Zabbix sept zéro LTS, entièrement conteneurisé avec Docker Compose.", "action": "stack-rack-assemble" },
+        { "t0": 43.65, "t1": 48.6, "voice": "PostgreSQL seize, Zabbix Server, l'interface Nginx et l'Agent deux communiquent sur des adresses IP fixes.", "action": "four-containers-connect" },
+        { "t0": 48.85, "t1": 53.4, "voice": "Un script Python provisionne groupes, seuils SLA et tableau de bord via l'API JSON-RPC.", "action": "api-jsonrpc-stream" }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "S05",
+      "file": "05-four-mechanisms.js",
+      "kicker": "COLLECTE MULTI-PROTOCOLE",
+      "title": "Quatre mécanismes pour tout voir",
+      "subtitle": "ICMP Ping, Agent 2, SNMPv3 chiffré authPriv et Network Discovery automatique.",
+      "minDur": 16,
+      "start": 54,
+      "end": 70,
+      "transitionIn": "shared",
+      "beats": [
+        { "t0": 54.6, "t1": 58.1, "voice": "Quatre mécanismes complémentaires surveillent chaque équipement sans aucun angle mort.", "action": "cards-grid-intro" },
+        { "t0": 58.35, "t1": 62.0, "voice": "Le ping ICMP contrôle la présence et la latence toutes les cinq secondes.", "action": "card-icmp-active" },
+        { "t0": 62.25, "t1": 65.8, "voice": "L'Agent deux mesure CPU, mémoire et disques des serveurs en temps réel.", "action": "card-agent-active" },
+        { "t0": 66.05, "t1": 69.4, "voice": "SNMP v3 chiffre les routeurs en authPriv, tandis que Discovery repère les nouveaux hôtes.", "action": "card-snmp-discovery" }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "S06",
+      "file": "06-gns3-bridge.js",
+      "kicker": "INTÉGRATION LABO GNS3",
+      "title": "Branché sur la vraie topologie",
+      "subtitle": "CORE-A, CORE-B en OSPF/VRRP, switches VLAN et DHCP HA reliés par NOC-Zabbix-G12.",
+      "minDur": 16,
+      "start": 70,
+      "end": 86,
+      "transitionIn": "iris",
+      "beats": [
+        { "t0": 70.6, "t1": 75.5, "voice": "Zabbix n'est pas simulé : il est relié directement au laboratoire réseau GNS3 version trois.", "action": "gns3-chassis-reveal" },
+        { "t0": 75.75, "t1": 80.7, "voice": "CORE-A-Master et CORE-B-Backup assurent la redondance OSPF et VRRP avec les switches et DHCP Kea.", "action": "ospf-vrrp-fibers" },
+        { "t0": 80.95, "t1": 85.4, "voice": "Le pont natif NOC-Zabbix-G12 remonte chaque état vers Zabbix via Trapper en temps réel.", "action": "bridge-trapper-sync" }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "S07",
+      "file": "07-telegram-bot.js",
+      "kicker": "BOT TELEGRAM NOC",
+      "title": "Le diagnostic dans votre poche",
+      "subtitle": "Analyse croisée Zabbix + GNS3 toutes les 2 secondes pour identifier la cause exacte.",
+      "minDur": 16,
+      "start": 86,
+      "end": 102,
+      "transitionIn": "wipe",
+      "beats": [
+        { "t0": 86.6, "t1": 91.5, "voice": "Pour réagir même loin de l'écran, nous avons développé un bot Telegram temps réel dédié.", "action": "zoom-phone-3d" },
+        { "t0": 91.75, "t1": 96.6, "voice": "Toutes les deux secondes, son moteur intelligent croise Zabbix avec la topologie exacte de GNS3.", "action": "engine-correlate-pulse" },
+        { "t0": 96.85, "t1": 101.4, "voice": "Il distingue précisément un câble coupé, un routeur éteint ou une panne en cascade.", "action": "three-causes-ui" }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "S08",
+      "file": "08-live-outage-demo.js",
+      "kicker": "DÉMONSTRATION EN DIRECT",
+      "title": "De la coupure à l'alerte mobile",
+      "subtitle": "Coupure CORE-A, bascule VRRP vers CORE-B, alerte Zabbix + Telegram puis rétablissement.",
+      "minDur": 18,
+      "start": 102,
+      "end": 120,
+      "transitionIn": "shared",
+      "beats": [
+        { "t0": 102.6, "t1": 108.1, "voice": "Regardons une coupure réelle en direct : le câble entre CORE-A et le switch VLAN cent cinquante est sectionné.", "action": "cut-cable-coral" },
+        { "t0": 108.35, "t1": 113.9, "voice": "La fibre passe au corail, VRRP bascule sur CORE-B, tandis que Zabbix et Telegram déclenchent l'alerte exacte.", "action": "failover-and-alert" },
+        { "t0": 114.15, "t1": 119.4, "voice": "Dès le câble rebranché, la LED redevient émeraude et le bot confirme immédiatement le retour normal.", "action": "restore-green-ok" }
+      ]
+    },
+    {
+      "id": 9,
+      "code": "S09",
+      "file": "09-concrete-results.js",
+      "kicker": "RÉSULTATS DU GROUPE 12",
+      "title": "Une solution prête à déployer",
+      "subtitle": "Détection rapide, architecture reproductible et livrables vérifiés sur GitHub.",
+      "minDur": 16,
+      "start": 120,
+      "end": 136,
+      "transitionIn": "curtain",
+      "beats": [
+        { "t0": 120.6, "t1": 125.4, "voice": "Les résultats du Groupe douze sont concrets, mesurables et pensés pour la vraie production.", "action": "results-header-in" },
+        { "t0": 125.65, "t1": 130.6, "voice": "Détection en moins de cinq secondes, diagnostic ciblé et preuves Zabbix consolidées dans nos rapports.", "action": "results-cards-cascade" },
+        { "t0": 130.85, "t1": 135.4, "voice": "Tout le déploiement Docker, les scripts API et le bot sont reproductibles sur GitHub.", "action": "github-repro-badge" }
+      ]
+    },
+    {
+      "id": 10,
+      "code": "S10",
+      "file": "10-outro-signature.js",
+      "kicker": "SMART CAMPUS UPL · GROUPE 12",
+      "title": "Supervision NOC Zabbix 7.0",
+      "subtitle": "DJAKO GADJRO MARC ANDRE & TARNAGDA MARIAM — UTT LOKO, Licence 3 R&T.",
+      "minDur": 14,
+      "start": 136,
+      "end": 150,
+      "transitionIn": "iris",
+      "beats": [
+        { "t0": 136.6, "t1": 142.8, "voice": "Avec Zabbix sept zéro, GNS3 et son bot Telegram, le Smart Campus UPL garde toujours une longueur d'avance.", "action": "logo-stroke-reveal" },
+        { "t0": 143.05, "t1": 148.8, "voice": "Projet Groupe douze, réalisé par Djako Gadjro Marc André et Tarnagda Mariam à l'UTT Loko.", "action": "authors-signature" }
+      ]
+    }
+  ]
+}

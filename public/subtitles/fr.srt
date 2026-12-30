@@ -1,0 +1,111 @@
+1
+00:00:00,400 --> 00:00:05,300
+Imaginez un campus universitaire où vingt-deux serveurs critiques et quinze VLANs fonctionnent chaque jour sans relâche.
+
+2
+00:00:05,550 --> 00:00:09,400
+Si un câble tombe sans surveillance, tout s'éteint brutalement sans que personne sache où chercher.
+
+3
+00:00:10,600 --> 00:00:15,900
+Notre objectif contractuel est limpide : garantir quatre-vingt-dix-neuf virgule neuf pour cent de disponibilité permanente.
+
+4
+00:00:16,150 --> 00:00:21,400
+Chaque panne doit être détectée en moins de cinq secondes, bien avant les premiers appels des étudiants.
+
+5
+00:00:22,600 --> 00:00:27,600
+Le Smart Campus UPL relie quinze VLANs et neuf groupes d'hôtes dans une même topologie hiérarchisée.
+
+6
+00:00:27,850 --> 00:00:32,700
+Le Groupe douze rassemble toute la télémétrie au cœur du VLAN de management cent cinquante.
+
+7
+00:00:32,950 --> 00:00:37,400
+Un sous-réseau isolé en dix, dix, soixante-huit, zéro barre vingt-quatre, dédié au NOC.
+
+8
+00:00:38,600 --> 00:00:43,400
+Le cerveau du NOC repose sur Zabbix sept zéro LTS, entièrement conteneurisé avec Docker Compose.
+
+9
+00:00:43,650 --> 00:00:48,600
+PostgreSQL seize, Zabbix Server, l'interface Nginx et l'Agent deux communiquent sur des adresses IP fixes.
+
+10
+00:00:48,850 --> 00:00:53,400
+Un script Python provisionne groupes, seuils SLA et tableau de bord via l'API JSON-RPC.
+
+11
+00:00:54,600 --> 00:00:58,100
+Quatre mécanismes complémentaires surveillent chaque équipement sans aucun angle mort.
+
+12
+00:00:58,350 --> 00:01:02,000
+Le ping ICMP contrôle la présence et la latence toutes les cinq secondes.
+
+13
+00:01:02,250 --> 00:01:05,800
+L'Agent deux mesure CPU, mémoire et disques des serveurs en temps réel.
+
+14
+00:01:06,050 --> 00:01:09,400
+SNMP v3 chiffre les routeurs en authPriv, tandis que Discovery repère les nouveaux hôtes.
+
+15
+00:01:10,600 --> 00:01:15,500
+Zabbix n'est pas simulé : il est relié directement au laboratoire réseau GNS3 version trois.
+
+16
+00:01:15,750 --> 00:01:20,700
+CORE-A-Master et CORE-B-Backup assurent la redondance OSPF et VRRP avec les switches et DHCP Kea.
+
+17
+00:01:20,950 --> 00:01:25,400
+Le pont natif NOC-Zabbix-G12 remonte chaque état vers Zabbix via Trapper en temps réel.
+
+18
+00:01:26,600 --> 00:01:31,500
+Pour réagir même loin de l'écran, nous avons développé un bot Telegram temps réel dédié.
+
+19
+00:01:31,750 --> 00:01:36,600
+Toutes les deux secondes, son moteur intelligent croise Zabbix avec la topologie exacte de GNS3.
+
+20
+00:01:36,850 --> 00:01:41,400
+Il distingue précisément un câble coupé, un routeur éteint ou une panne en cascade.
+
+21
+00:01:42,600 --> 00:01:48,100
+Regardons une coupure réelle en direct : le câble entre CORE-A et le switch VLAN cent cinquante est sectionné.
+
+22
+00:01:48,350 --> 00:01:53,900
+La fibre passe au corail, VRRP bascule sur CORE-B, tandis que Zabbix et Telegram déclenchent l'alerte exacte.
+
+23
+00:01:54,150 --> 00:01:59,400
+Dès le câble rebranché, la LED redevient émeraude et le bot confirme immédiatement le retour normal.
+
+24
+00:02:00,600 --> 00:02:05,400
+Les résultats du Groupe douze sont concrets, mesurables et pensés pour la vraie production.
+
+25
+00:02:05,650 --> 00:02:10,600
+Détection en moins de cinq secondes, diagnostic ciblé et preuves Zabbix consolidées dans nos rapports.
+
+26
+00:02:10,850 --> 00:02:15,400
+Tout le déploiement Docker, les scripts API et le bot sont reproductibles sur GitHub.
+
+27
+00:02:16,600 --> 00:02:22,800
+Avec Zabbix sept zéro, GNS3 et son bot Telegram, le Smart Campus UPL garde toujours une longueur d'avance.
+
+28
+00:02:23,050 --> 00:02:28,800
+Projet Groupe douze, réalisé par Djako Gadjro Marc André et Tarnagda Mariam à l'UTT Loko.

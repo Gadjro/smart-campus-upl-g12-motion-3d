@@ -1,0 +1,8 @@
+.env
+node_modules/
+public/video/*.mp4
+public/video/*.webm
+public/audio/*.wav
+public/qa/
+*.log
+.DS_Store

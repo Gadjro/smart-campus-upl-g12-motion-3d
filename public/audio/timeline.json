@@ -1,0 +1,319 @@
+{
+  "project": "Smart Campus UPL — Groupe 12 : Supervision NOC Zabbix 7.0 LTS, GNS3 & Bot Telegram",
+  "total": 150,
+  "fps": 60,
+  "mode": "gemini-tts",
+  "scenes": [
+    {
+      "id": 1,
+      "code": "S01",
+      "start": 0,
+      "end": 10,
+      "beats": [
+        {
+          "file": null,
+          "t0": 0.4,
+          "t1": 5.3,
+          "voice": "Imaginez un campus universitaire où vingt-deux serveurs critiques et quinze VLANs fonctionnent chaque jour sans relâche.",
+          "action": "campus-nodes-alive",
+          "words": 16
+        },
+        {
+          "file": null,
+          "t0": 5.55,
+          "t1": 9.4,
+          "voice": "Si un câble tombe sans surveillance, tout s'éteint brutalement sans que personne sache où chercher.",
+          "action": "campus-blackout",
+          "words": 15
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "S02",
+      "start": 10,
+      "end": 22,
+      "beats": [
+        {
+          "file": null,
+          "t0": 10.6,
+          "t1": 15.9,
+          "voice": "Notre objectif contractuel est limpide : garantir quatre-vingt-dix-neuf virgule neuf pour cent de disponibilité permanente.",
+          "action": "sla-counter-rise",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 16.15,
+          "t1": 21.4,
+          "voice": "Chaque panne doit être détectée en moins de cinq secondes, bien avant les premiers appels des étudiants.",
+          "action": "latency-threshold-ring",
+          "words": 17
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "S03",
+      "start": 22,
+      "end": 38,
+      "beats": [
+        {
+          "file": null,
+          "t0": 22.6,
+          "t1": 27.6,
+          "voice": "Le Smart Campus UPL relie quinze VLANs et neuf groupes d'hôtes dans une même topologie hiérarchisée.",
+          "action": "orbit-campus-vlans",
+          "words": 16
+        },
+        {
+          "file": null,
+          "t0": 27.85,
+          "t1": 32.7,
+          "voice": "Le Groupe douze rassemble toute la télémétrie au cœur du VLAN de management cent cinquante.",
+          "action": "focus-vlan150-core",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 32.95,
+          "t1": 37.4,
+          "voice": "Un sous-réseau isolé en dix, dix, soixante-huit, zéro barre vingt-quatre, dédié au NOC.",
+          "action": "show-subnet-badge",
+          "words": 13
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "S04",
+      "start": 38,
+      "end": 54,
+      "beats": [
+        {
+          "file": null,
+          "t0": 38.6,
+          "t1": 43.4,
+          "voice": "Le cerveau du NOC repose sur Zabbix sept zéro LTS, entièrement conteneurisé avec Docker Compose.",
+          "action": "stack-rack-assemble",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 43.65,
+          "t1": 48.6,
+          "voice": "PostgreSQL seize, Zabbix Server, l'interface Nginx et l'Agent deux communiquent sur des adresses IP fixes.",
+          "action": "four-containers-connect",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 48.85,
+          "t1": 53.4,
+          "voice": "Un script Python provisionne groupes, seuils SLA et tableau de bord via l'API JSON-RPC.",
+          "action": "api-jsonrpc-stream",
+          "words": 14
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "S05",
+      "start": 54,
+      "end": 70,
+      "beats": [
+        {
+          "file": null,
+          "t0": 54.6,
+          "t1": 58.1,
+          "voice": "Quatre mécanismes complémentaires surveillent chaque équipement sans aucun angle mort.",
+          "action": "cards-grid-intro",
+          "words": 10
+        },
+        {
+          "file": null,
+          "t0": 58.35,
+          "t1": 62,
+          "voice": "Le ping ICMP contrôle la présence et la latence toutes les cinq secondes.",
+          "action": "card-icmp-active",
+          "words": 13
+        },
+        {
+          "file": null,
+          "t0": 62.25,
+          "t1": 65.8,
+          "voice": "L'Agent deux mesure CPU, mémoire et disques des serveurs en temps réel.",
+          "action": "card-agent-active",
+          "words": 12
+        },
+        {
+          "file": null,
+          "t0": 66.05,
+          "t1": 69.4,
+          "voice": "SNMP v3 chiffre les routeurs en authPriv, tandis que Discovery repère les nouveaux hôtes.",
+          "action": "card-snmp-discovery",
+          "words": 14
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "S06",
+      "start": 70,
+      "end": 86,
+      "beats": [
+        {
+          "file": null,
+          "t0": 70.6,
+          "t1": 75.5,
+          "voice": "Zabbix n'est pas simulé : il est relié directement au laboratoire réseau GNS3 version trois.",
+          "action": "gns3-chassis-reveal",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 75.75,
+          "t1": 80.7,
+          "voice": "CORE-A-Master et CORE-B-Backup assurent la redondance OSPF et VRRP avec les switches et DHCP Kea.",
+          "action": "ospf-vrrp-fibers",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 80.95,
+          "t1": 85.4,
+          "voice": "Le pont natif NOC-Zabbix-G12 remonte chaque état vers Zabbix via Trapper en temps réel.",
+          "action": "bridge-trapper-sync",
+          "words": 14
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "S07",
+      "start": 86,
+      "end": 102,
+      "beats": [
+        {
+          "file": null,
+          "t0": 86.6,
+          "t1": 91.5,
+          "voice": "Pour réagir même loin de l'écran, nous avons développé un bot Telegram temps réel dédié.",
+          "action": "zoom-phone-3d",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 91.75,
+          "t1": 96.6,
+          "voice": "Toutes les deux secondes, son moteur intelligent croise Zabbix avec la topologie exacte de GNS3.",
+          "action": "engine-correlate-pulse",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 96.85,
+          "t1": 101.4,
+          "voice": "Il distingue précisément un câble coupé, un routeur éteint ou une panne en cascade.",
+          "action": "three-causes-ui",
+          "words": 14
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "S08",
+      "start": 102,
+      "end": 120,
+      "beats": [
+        {
+          "file": null,
+          "t0": 102.6,
+          "t1": 108.1,
+          "voice": "Regardons une coupure réelle en direct : le câble entre CORE-A et le switch VLAN cent cinquante est sectionné.",
+          "action": "cut-cable-coral",
+          "words": 19
+        },
+        {
+          "file": null,
+          "t0": 108.35,
+          "t1": 113.9,
+          "voice": "La fibre passe au corail, VRRP bascule sur CORE-B, tandis que Zabbix et Telegram déclenchent l'alerte exacte.",
+          "action": "failover-and-alert",
+          "words": 17
+        },
+        {
+          "file": null,
+          "t0": 114.15,
+          "t1": 119.4,
+          "voice": "Dès le câble rebranché, la LED redevient émeraude et le bot confirme immédiatement le retour normal.",
+          "action": "restore-green-ok",
+          "words": 16
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "code": "S09",
+      "start": 120,
+      "end": 136,
+      "beats": [
+        {
+          "file": null,
+          "t0": 120.6,
+          "t1": 125.4,
+          "voice": "Les résultats du Groupe douze sont concrets, mesurables et pensés pour la vraie production.",
+          "action": "results-header-in",
+          "words": 14
+        },
+        {
+          "file": null,
+          "t0": 125.65,
+          "t1": 130.6,
+          "voice": "Détection en moins de cinq secondes, diagnostic ciblé et preuves Zabbix consolidées dans nos rapports.",
+          "action": "results-cards-cascade",
+          "words": 15
+        },
+        {
+          "file": null,
+          "t0": 130.85,
+          "t1": 135.4,
+          "voice": "Tout le déploiement Docker, les scripts API et le bot sont reproductibles sur GitHub.",
+          "action": "github-repro-badge",
+          "words": 14
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "code": "S10",
+      "start": 136,
+      "end": 150,
+      "beats": [
+        {
+          "file": null,
+          "t0": 136.6,
+          "t1": 142.8,
+          "voice": "Avec Zabbix sept zéro, GNS3 et son bot Telegram, le Smart Campus UPL garde toujours une longueur d'avance.",
+          "action": "logo-stroke-reveal",
+          "words": 18
+        },
+        {
+          "file": null,
+          "t0": 143.05,
+          "t1": 148.8,
+          "voice": "Projet Groupe douze, réalisé par Djako Gadjro Marc André et Tarnagda Mariam à l'UTT Loko.",
+          "action": "authors-signature",
+          "words": 15
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "totalWords": 416,
+    "speakingSec": 133.1,
+    "rawWpm": 166,
+    "speakWpm": 188,
+    "generatedFiles": 0
+  }
+}

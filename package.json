@@ -1,0 +1,20 @@
+{
+  "name": "zabbix-g12-motion-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Studio Motion Design 3D (Three.js + Blender bpy) & Labo Pratique Interactif — Smart Campus UPL Groupe 12 (Zabbix 7.0 LTS, GNS3 & Bot Telegram)",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "voices": "node scripts/voices.mjs",
+    "mix": "node scripts/mix.mjs",
+    "subs": "node scripts/subtitles.mjs",
+    "qa": "node scripts/qa.mjs",
+    "export": "node scripts/export.mjs",
+    "assets:3d": "blender --background --python scripts/build_3d_assets.py",
+    "all": "npm run voices && npm run mix && npm run subs && npm run qa && npm run export"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}
